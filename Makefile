@@ -1,0 +1,14 @@
+install:
+
+run:
+	python3 a_maze_ing.py
+
+debug:
+	python3 -m pdb a_maze_ing.py
+
+clean:
+	rm -rf */__pycache__ */.mypy_cache .mypy_cache __pycache__
+
+lint:
+	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	flake8 .

@@ -1,0 +1,86 @@
+class Maze:
+    def __init__(self,
+                 width: int,
+                 height: int,
+                 entry: tuple[int, int],
+                 exit: tuple[int, int]) -> None:
+        self.entry = entry
+        self.exit = exit
+        self.init_grid(width, height)
+
+    def init_grid(self, width: int, height: int) -> None:
+        self.maze: list[list[Cell]] = list()
+        for y in range(height):
+            self.maze.append(list())
+            for _ in range(width):
+                self.maze[y].append(Cell())
+
+        if width < 10 or height < 10:
+            return
+
+        def draw_42() -> None:
+            mid = (width // 2 - 1, height // 2 - 1)
+            self.maze[mid[1] - 1][mid[0] - 1].in_42 = True
+            self.maze[mid[1]][mid[0] - 1].in_42 = True
+            self.maze[mid[1] + 1][mid[0] - 1].in_42 = True
+            self.maze[mid[1] + 2][mid[0] - 1].in_42 = True
+            self.maze[mid[1]][mid[0] - 2].in_42 = True
+            self.maze[mid[1]][mid[0] - 3].in_42 = True
+            self.maze[mid[1] - 1][mid[0] - 3].in_42 = True
+            self.maze[mid[1] - 2][mid[0] - 3].in_42 = True
+            self.maze[mid[1]][mid[0] + 1].in_42 = True
+            self.maze[mid[1] - 2][mid[0] + 1].in_42 = True
+            self.maze[mid[1] + 1][mid[0] + 1].in_42 = True
+            self.maze[mid[1] + 2][mid[0] + 1].in_42 = True
+            self.maze[mid[1]][mid[0] + 2].in_42 = True
+            self.maze[mid[1] - 2][mid[0] + 2].in_42 = True
+            self.maze[mid[1] + 2][mid[0] + 2].in_42 = True
+            self.maze[mid[1] - 2][mid[0] + 3].in_42 = True
+            self.maze[mid[1] - 1][mid[0] + 3].in_42 = True
+            self.maze[mid[1]][mid[0] + 3].in_42 = True
+            self.maze[mid[1] + 2][mid[0] + 3].in_42 = True
+
+        draw_42()
+
+    def reset_grid(self) -> None:
+        for line in self.maze:
+            for cell in line:
+                cell.north = True
+                cell.east = True
+                cell.south = True
+                cell.west = True
+
+    def formatted_maze(self) -> str:
+        def cell_value(cell: Cell) -> str:
+            int_value = (
+                cell.north
+                + cell.east * 2
+                + cell.south * 4
+                + cell.west * 8
+            )
+            return "0123456789ABCDEF"[int_value]
+
+        result = ""
+        for line in self.maze:
+            for cell in line:
+                result += cell_value(cell)
+            result += '\n'
+        result += '\n'
+        result += f"{self.entry[0]},{self.entry[1]}"
+        result += '\n'
+        result += f"{self.exit[0]},{self.exit[1]}"
+        result += '\n'
+        result += self.solve()
+        return result
+
+    def solve(self) -> str:
+        return "temp"
+
+
+class Cell:
+    def __init__(self) -> None:
+        self.north = True
+        self.east = True
+        self.south = True
+        self.west = True
+        self.in_42 = False

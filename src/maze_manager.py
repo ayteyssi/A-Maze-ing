@@ -1,0 +1,22 @@
+from .parser import Config
+from .maze import Maze
+from .algo_maze_generation import generate_random_maze
+from .rendering import output_maze
+from typing import Optional
+import random
+
+
+class MazeManager:
+    def __init__(self) -> None:
+        self.config: Config
+        self.maze = Maze(20, 20, (1, 1), (4, 4))
+
+    def generate_maze(self, seed: Optional[int] = None) -> int:
+        self.maze.reset_grid()
+        if seed is None:
+            seed = random.randint(-2147483648, 2147483647)
+        generate_random_maze(self.maze, seed)
+        return seed
+
+    def display_maze(self) -> None:
+        output_maze(self.maze, 0, False)
