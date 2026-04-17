@@ -1,4 +1,5 @@
 class Maze:
+    """A class that contains the maze's structure"""
     def __init__(self,
                  width: int,
                  height: int,
@@ -9,6 +10,7 @@ class Maze:
         self.init_grid(width, height)
 
     def init_grid(self, width: int, height: int) -> None:
+        """Initiates the base maze structure full of isolated cells"""
         self.maze: list[list[Cell]] = list()
         for y in range(height):
             self.maze.append(list())
@@ -19,6 +21,7 @@ class Maze:
             return
 
         def draw_42() -> None:
+            """Adds '42' cells in the middle of the maze"""
             mid = (width // 2 - 1, height // 2 - 1)
             self.maze[mid[1] - 1][mid[0] - 1].in_42 = True
             self.maze[mid[1]][mid[0] - 1].in_42 = True
@@ -43,6 +46,7 @@ class Maze:
         draw_42()
 
     def reset_grid(self) -> None:
+        """Puts every wall of every cell to 'True'"""
         for line in self.maze:
             for cell in line:
                 cell.north = True
@@ -51,7 +55,12 @@ class Maze:
                 cell.west = True
 
     def formatted_maze(self) -> str:
+        """Returns the maze structure into the subject's requested format"""
         def cell_value(cell: Cell) -> str:
+            """
+            Calculates the 'value' of a cell in accordance to the subject's
+            requested format
+            """
             int_value = (
                 cell.north
                 + cell.east * 2
@@ -65,6 +74,7 @@ class Maze:
             for cell in line:
                 result += cell_value(cell)
             result += '\n'
+
         result += '\n'
         result += f"{self.entry[0]},{self.entry[1]}"
         result += '\n'
@@ -78,6 +88,7 @@ class Maze:
 
 
 class Cell:
+    """"""
     def __init__(self) -> None:
         self.north = True
         self.east = True

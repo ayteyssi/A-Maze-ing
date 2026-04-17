@@ -4,15 +4,18 @@ from sys import argv
 
 
 def display_input_choice() -> None:
+    """Dislays the possible choices of the main program"""
     print()
     print("=== A-Maze-ing ==")
-    print("G: Re-generate a new maze")
+    print("G <seed>: Re-generate a new maze, seed is an optionnal integer. "
+          "If no seed is provided, a random seed is choosed")
     print("P: Show/Hide solution path (entry to exit)")
     print("C: Change color set")
     print("Q: Quit program")
 
 
 def main() -> None:
+    """Executes the main program"""
     args = argv
     if 1 > len(args) > 2:
         print("Please run a_maze_ing using this format: "
@@ -20,25 +23,46 @@ def main() -> None:
               "Note that if no default_file name is given, "
               "'config.txt' will be used.")
         return
+
     manager = MazeManager()
     user_input = 'g'
+    seed = None
+    output_seed = None
+    color_set = 0
+
     while True:
         match user_input:
             case 'g':
-                manager.generate_maze()
-                manager.display_maze()
+                output_seed = manager.generate_maze(seed)
+                manager.display_maze(color_set)
             case 'p':
-                manager.display_maze()  # show/hide path
+                manager.display_maze(color_set)  # show/hide path
             case 'c':
-                manager.display_maze()  # change color
+                if color_set == 3:
+                    color_set = 0
+                else:
+                    color_set += 1
+                manager.display_maze(color_set)  # change color
             case 'q':
                 return
             case _:
-                print("Unknown input. "
+                print("Invalid input. "
                       "Please select one of the suggested input below")
+
+        print("seed =", output_seed)
         display_input_choice()
         user_input = input("> ")
         user_input = user_input.lower()
+
+        if user_input.startswith('g'):
+            g_input = user_input.split(' ')
+            seed = None
+            if len(g_input) >= 2:
+                try:
+                    seed = int(g_input[1])
+                except ValueError:
+                    print("Invalid seed, a random seed has been chosen")
+            user_input = g_input[0]
 
 
 if __name__ == "__main__":

@@ -18,5 +18,5 @@ class MazeManager:
         generate_random_maze(self.maze, seed)
         return seed
 
-    def display_maze(self) -> None:
-        output_maze(self.maze, 0, False)
+    def display_maze(self, color_set: int) -> None:
+        output_maze(self.maze, color_set, False)

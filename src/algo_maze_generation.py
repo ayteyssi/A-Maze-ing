@@ -3,8 +3,15 @@ import random
 
 
 def generate_random_maze(maze: Maze, seed: int) -> None:
+    """
+    Contains every functions to generate a maze. And uses them to generate it
+    """
 
     def is_isolated(cell: Cell) -> bool:
+        """
+        Tells if a cell is isolated
+        (every wall is True and cell not part of 42)
+        """
         if (cell.north is True and cell.south is True
                 and cell.west is True and cell.east is True
                 and not cell.in_42):
@@ -12,6 +19,9 @@ def generate_random_maze(maze: Maze, seed: int) -> None:
         return False
 
     def is_maze_finished(maze: Maze) -> bool:
+        """
+        Tells is the maze has still isolated cells that are not part of 42
+        """
         for line in maze.maze:
             for cell in line:
                 if is_isolated(cell):
@@ -19,6 +29,11 @@ def generate_random_maze(maze: Maze, seed: int) -> None:
         return True
 
     def move_north(x: int, y: int) -> tuple[int, int] | None:
+        """
+        Breaks the wall at the north of the cell, then returns the
+        coordinates of the new accessed cell. Returns None if the wall can't
+        be destroyed
+        """
         if (y == 0
                 or maze.maze[y - 1][x].in_42
                 or not is_isolated(maze.maze[y - 1][x])):
@@ -28,6 +43,11 @@ def generate_random_maze(maze: Maze, seed: int) -> None:
         return x, y - 1
 
     def move_east(x: int, y: int) -> tuple[int, int] | None:
+        """
+        Breaks the wall at the east of the cell, then returns the
+        coordinates of the new accessed cell. Returns None if the wall can't
+        be destroyed
+        """
         if (x == len(maze.maze[0]) - 1
                 or maze.maze[y][x + 1].in_42
                 or not is_isolated(maze.maze[y][x + 1])):
@@ -37,6 +57,11 @@ def generate_random_maze(maze: Maze, seed: int) -> None:
         return x + 1, y
 
     def move_south(x: int, y: int) -> tuple[int, int] | None:
+        """
+        Breaks the wall at the south of the cell, then returns the
+        coordinates of the new accessed cell. Returns None if the wall can't
+        be destroyed
+        """
         if (y == len(maze.maze) - 1
                 or maze.maze[y + 1][x].in_42
                 or not is_isolated(maze.maze[y + 1][x])):
@@ -46,6 +71,11 @@ def generate_random_maze(maze: Maze, seed: int) -> None:
         return x, y + 1
 
     def move_west(x: int, y: int) -> tuple[int, int] | None:
+        """
+        Breaks the wall at the west of the cell, then returns the
+        coordinates of the new accessed cell. Returns None if the wall can't
+        be destroyed
+        """
         if (x == 0
                 or maze.maze[y][x - 1].in_42
                 or not is_isolated(maze.maze[y][x - 1])):
@@ -55,6 +85,7 @@ def generate_random_maze(maze: Maze, seed: int) -> None:
         return x - 1, y
 
     def algo_dfs(start_coordinates: tuple[int, int]) -> None:
+        """Generates a maze using depth first search algorithm"""
         base_choices = [
                 move_north,
                 move_east,
