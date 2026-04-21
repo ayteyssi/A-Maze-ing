@@ -12,10 +12,10 @@ class Maze:
     def init_grid(self, width: int, height: int) -> None:
         """Initiates the base maze structure full of isolated cells"""
         self.maze: list[list[Cell]] = list()
-        for y in range(height):
+        for _ in range(height):
             self.maze.append(list())
             for _ in range(width):
-                self.maze[y].append(Cell())
+                self.maze[-1].append(Cell())
 
         if width < 10 or height < 10:
             return
@@ -44,6 +44,10 @@ class Maze:
             self.maze[mid[1] + 2][mid[0] + 3].in_42 = True
 
         draw_42()
+        if self.maze[self.entry[1]][self.entry[0]].in_42:
+            raise ValueError("Invalid entry - entry is part of 42")
+        if self.maze[self.exit[1]][self.exit[0]].in_42:
+            raise ValueError("Invalid exit - exit is part of 42")
 
     def reset_grid(self) -> None:
         """Puts every wall of every cell to 'True'"""
@@ -95,3 +99,4 @@ class Cell:
         self.south = True
         self.west = True
         self.in_42 = False
+        self.in_path = False

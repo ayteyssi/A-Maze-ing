@@ -7,15 +7,15 @@ import random
 
 
 class MazeManager:
-    def __init__(self) -> None:
+    def __init__(self, config_file: str) -> None:
         self.config: Config
-        self.maze = Maze(20, 20, (1, 1), (4, 4))
+        self.maze = Maze(20, 20, (10, 10), (4, 4))
 
     def generate_maze(self, seed: Optional[int] = None) -> int:
         self.maze.reset_grid()
         if seed is None:
             seed = random.randint(-2147483648, 2147483647)
-        generate_random_maze(self.maze, seed)
+        generate_random_maze(self.maze, seed, True)
         return seed
 
     def display_maze(self, color_set: int) -> None:

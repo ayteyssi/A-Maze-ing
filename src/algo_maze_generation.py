@@ -2,10 +2,11 @@ from .maze import Maze, Cell
 import random
 
 
-def generate_random_maze(maze: Maze, seed: int) -> None:
+def generate_random_maze(maze: Maze, seed: int, perfect: bool) -> None:
     """
     Contains every functions to generate a maze. And uses them to generate it
     """
+    random.seed(seed)
 
     def is_isolated(cell: Cell) -> bool:
         """
@@ -95,10 +96,12 @@ def generate_random_maze(maze: Maze, seed: int) -> None:
         path_history: list = [start_coordinates]
         choices_history: list = [base_choices.copy()]
 
-        while not is_maze_finished(maze):
+        while True:
             while len(choices_history[-1]) == 0:
                 choices_history.pop()
                 path_history.pop()
+                if len(choices_history) == 0:
+                    return
 
             move = choices_history[-1].pop(
                 random.randint(0, len(choices_history[-1]) - 1))
@@ -108,7 +111,12 @@ def generate_random_maze(maze: Maze, seed: int) -> None:
                 path_history.append(next_cell)
                 choices_history.append(base_choices.copy())
 
-    random.seed(seed)
-    random_x = random.randint(0, len(maze.maze[0]) - 1)
-    random_y = random.randint(0, len(maze.maze) - 1)
+    while True:
+        random_x = random.randint(0, len(maze.maze[0]) - 1)
+        random_y = random.randint(0, len(maze.maze) - 1)
+        if maze.maze[random_y][random_x].in_42 is False:
+            break
     algo_dfs((random_x, random_y))
+    if perfect is False:
+        for line in maze.maze:
+            ...

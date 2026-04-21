@@ -8,9 +8,9 @@ def display_input_choice() -> None:
     print()
     print("=== A-Maze-ing ==")
     print("G <seed>: Re-generate a new maze, seed is an optionnal integer. "
-          "If no seed is provided, a random seed is choosed")
+          "If no seed is provided, a random seed is chosen")
     print("P: Show/Hide solution path (entry to exit)")
-    print("C: Change color set")
+    print("C: Change color theme")
     print("Q: Quit program")
 
 
@@ -24,13 +24,18 @@ def main() -> None:
               "'config.txt' will be used.")
         return
 
-    manager = MazeManager()
+    try:
+        manager = MazeManager("config.txt")
+    except Exception as e:
+        print(e)
+        return
     user_input = 'g'
     seed = None
     output_seed = None
     color_set = 0
 
     while True:
+        error = False
         match user_input:
             case 'g':
                 output_seed = manager.generate_maze(seed)
@@ -38,7 +43,7 @@ def main() -> None:
             case 'p':
                 manager.display_maze(color_set)  # show/hide path
             case 'c':
-                if color_set == 3:
+                if color_set == 2:
                     color_set = 0
                 else:
                     color_set += 1
@@ -47,9 +52,11 @@ def main() -> None:
                 return
             case _:
                 print("Invalid input. "
-                      "Please select one of the suggested input below")
+                      "Please select one of the suggested inputs below")
+                error = True
 
-        print("seed =", output_seed)
+        if error is False:
+            print("seed =", output_seed)
         display_input_choice()
         user_input = input("> ")
         user_input = user_input.lower()

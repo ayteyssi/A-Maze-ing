@@ -1,10 +1,17 @@
 from .maze import Maze
+from sys import stdout
+write = stdout.write
 
 
 class Colors:
     """A class stocking string values to print colored spaces"""
-    BLACK = "\033[0;0;0m"
+    BLACK = "\033[48;5;0m"
     WHITE = "\033[107m"
+    BROWN = "\033[48;5;52m"
+    ORANGE = "\033[48;5;166m"
+    MAROON = "\033[48;5;88m"
+    BLUE = "\033[48;5;26m"
+    DARK_BLUE = "\033[48;5;19m"
     GREEN = "\033[42m"
     RED = "\033[41m"
     CYAN = "\033[106m"
@@ -12,41 +19,60 @@ class Colors:
 
 
 COLORSETS = [
-    {"wall": Colors.WHITE, "cell": Colors.BLACK}
+    {
+        "wall": Colors.WHITE,
+        "cell": Colors.BLACK,
+        "42": Colors.CYAN,
+        "path": Colors
+    },
+    {
+        "wall": Colors.BROWN,
+        "cell": Colors.ORANGE,
+        "42": Colors.MAROON
+    },
+    {
+        "wall": Colors.BLUE,
+        "cell": Colors.CYAN,
+        "42": Colors.DARK_BLUE
+    }
 ]
 
 
 def output_maze(maze: Maze, color_set: int, show_path: bool) -> None:
     wall_color = COLORSETS[color_set]["wall"]
     cell_color = COLORSETS[color_set]["cell"]
+    color_42 = COLORSETS[color_set]["42"]
+    out = ""
 
     for y, line in enumerate(maze.maze):
         for x, cell in enumerate(line):
-            print(f"{wall_color}  {Colors.END}", end="")
+            out += f"{wall_color}  {Colors.END}"
             if maze.maze[y - 1][x].in_42 and cell.in_42:
-                print(f"{Colors.CYAN}  {Colors.END}", end="")
+                out += f"{color_42}  {Colors.END}"
             elif cell.north is True:
-                print(f"{wall_color}  {Colors.END}", end="")
+                out += f"{wall_color}  {Colors.END}"
             else:
-                print(f"{cell_color}  {Colors.END}", end="")
-        print(f"{wall_color}  {Colors.END}")
+                out += f"{cell_color}  {Colors.END}"
+        out += f"{wall_color}  {Colors.END}\n"
 
         for x, cell in enumerate(line):
             if maze.maze[y][x - 1].in_42 and cell.in_42:
-                print(f"{Colors.CYAN}  {Colors.END}", end="")
+                out += f"{color_42}  {Colors.END}"
             elif cell.west is True:
-                print(f"{wall_color}  {Colors.END}", end="")
+                out += f"{wall_color}  {Colors.END}"
             else:
-                print(f"{cell_color}  {Colors.END}", end="")
+                out += f"{cell_color}  {Colors.END}"
 
             if y == maze.entry[1] and x == maze.entry[0]:
-                print(f"{Colors.GREEN}  {Colors.END}", end="")
+                out += f"{Colors.GREEN}  {Colors.END}"
             elif y == maze.exit[1] and x == maze.exit[0]:
-                print(f"{Colors.RED}  {Colors.END}", end="")
+                out += f"{Colors.RED}  {Colors.END}"
             elif cell.in_42 is True:
-                print(f"{Colors.CYAN}  {Colors.END}", end="")
+                out += f"{color_42}  {Colors.END}"
             else:
-                print(f"{cell_color}  {Colors.END}", end="")
-        print(f"{wall_color}  {Colors.END}")
+                out += f"{cell_color}  {Colors.END}"
+        out += f"{wall_color}  {Colors.END}\n"
 
-    print(f"{wall_color}  {Colors.END}" * (len(maze.maze[0]) * 2 + 1))
+    out += (f"{wall_color}  {Colors.END}" * (len(maze.maze[0]) * 2 + 1))
+    out += '\n'
+    write(out)
