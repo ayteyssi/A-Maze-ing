@@ -87,9 +87,24 @@ class Maze:
         result += self.solve()
         return result
 
-    def solve(self) -> str:
-        self.path = "NESW"
-        return "temp"
+    def solve(self) -> None:
+        from .solver import maze_solver
+        self.path = maze_solver(self)
+        x, y = self.entry
+        for move in self.path:
+            match move:
+                case "N":
+                    y -= 1
+                    self.maze[y][x].in_path = True
+                case "E":
+                    x += 1
+                    self.maze[y][x].in_path = True
+                case "S":
+                    y += 1
+                    self.maze[y][x].in_path = True
+                case "W":
+                    x -= 1
+                    self.maze[y][x].in_path = True
 
 
 class Cell:
