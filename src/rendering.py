@@ -23,17 +23,19 @@ COLORSETS = [
         "wall": Colors.WHITE,
         "cell": Colors.BLACK,
         "42": Colors.CYAN,
-        "path": Colors
+        "path": Colors.BLUE
     },
     {
         "wall": Colors.BROWN,
         "cell": Colors.ORANGE,
-        "42": Colors.MAROON
+        "42": Colors.MAROON,
+        "path": "\033[48;5;220m"
     },
     {
         "wall": Colors.BLUE,
         "cell": Colors.CYAN,
-        "42": Colors.DARK_BLUE
+        "42": Colors.DARK_BLUE,
+        "path": "\033[48;5;51m"
     }
 ]
 
@@ -42,6 +44,7 @@ def output_maze(maze: Maze, color_set: int, show_path: bool) -> None:
     wall_color = COLORSETS[color_set]["wall"]
     cell_color = COLORSETS[color_set]["cell"]
     color_42 = COLORSETS[color_set]["42"]
+    path_color = COLORSETS[color_set]["path"]
     out = ""
 
     for y, line in enumerate(maze.maze):
@@ -67,8 +70,10 @@ def output_maze(maze: Maze, color_set: int, show_path: bool) -> None:
                 out += f"{Colors.GREEN}  {Colors.END}"
             elif y == maze.exit[1] and x == maze.exit[0]:
                 out += f"{Colors.RED}  {Colors.END}"
-            elif cell.in_42 is True:
+            elif cell.in_42:
                 out += f"{color_42}  {Colors.END}"
+            elif cell.in_path:
+                out += f"{path_color}  {Colors.END}"
             else:
                 out += f"{cell_color}  {Colors.END}"
         out += f"{wall_color}  {Colors.END}\n"

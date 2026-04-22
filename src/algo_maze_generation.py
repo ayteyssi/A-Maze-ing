@@ -117,6 +117,6 @@ def generate_random_maze(maze: Maze, seed: int, perfect: bool) -> None:
         if maze.maze[random_y][random_x].in_42 is False:
             break
     algo_dfs((random_x, random_y))
-    if perfect is False:
+    if not perfect:
         for line in maze.maze:
             ...

@@ -33,21 +33,26 @@ def main() -> None:
     seed = None
     output_seed = None
     color_set = 0
+    show_path = False
 
     while True:
         error = False
         match user_input:
             case 'g':
                 output_seed = manager.generate_maze(seed)
-                manager.display_maze(color_set)
+                manager.display_maze(color_set, show_path)
             case 'p':
-                manager.display_maze(color_set)  # show/hide path
+                if show_path is True:
+                    show_path = False
+                else:
+                    show_path = True
+                manager.display_maze(color_set, show_path)
             case 'c':
                 if color_set == 2:
                     color_set = 0
                 else:
                     color_set += 1
-                manager.display_maze(color_set)  # change color
+                manager.display_maze(color_set, show_path)
             case 'q':
                 return
             case _:

@@ -1,10 +1,11 @@
 install:
+	uv sync
 
 run:
-	python3 a_maze_ing.py
+	uv run a_maze_ing.py
 
 debug:
-	python3 -m pdb a_maze_ing.py
+	uv run python -m pdb a_maze_ing.py
 
 clean:
 	rm -rf */__pycache__ */.mypy_cache .mypy_cache __pycache__

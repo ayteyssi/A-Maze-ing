@@ -88,11 +88,12 @@ class Maze:
         return result
 
     def solve(self) -> str:
+        self.path = "NESW"
         return "temp"
 
 
 class Cell:
-    """"""
+    """A class for cells in the maze"""
     def __init__(self) -> None:
         self.north = True
         self.east = True

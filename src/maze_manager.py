@@ -9,7 +9,7 @@ import random
 class MazeManager:
     def __init__(self, config_file: str) -> None:
         self.config: Config
-        self.maze = Maze(20, 20, (10, 10), (4, 4))
+        self.maze = Maze(20, 20, (1, 1), (19, 19))
 
     def generate_maze(self, seed: Optional[int] = None) -> int:
         self.maze.reset_grid()
@@ -18,5 +18,7 @@ class MazeManager:
         generate_random_maze(self.maze, seed, True)
         return seed
 
-    def display_maze(self, color_set: int) -> None:
-        output_maze(self.maze, color_set, False)
+    def display_maze(self, color_set: int, show_path: bool) -> None:
+        if show_path is True:
+            self.maze.solve()
+        output_maze(self.maze, color_set, show_path)
