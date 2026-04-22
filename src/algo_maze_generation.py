@@ -118,5 +118,4 @@ def generate_random_maze(maze: Maze, seed: int, perfect: bool) -> None:
             break
     algo_dfs((random_x, random_y))
     if not perfect:
-        for line in maze.maze:
-            ...
+        ...

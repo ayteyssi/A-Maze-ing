@@ -1,4 +1,4 @@
-from .parser import Config
+from .parser import MazeConfig
 from .maze import Maze
 from .algo_maze_generation import generate_random_maze
 from .rendering import output_maze
@@ -9,7 +9,7 @@ import random
 class MazeManager:
     def __init__(self, config_file: str) -> None:
         self.config: Config
-        self.maze = Maze(20, 20, (1, 1), (19, 19))
+        self.maze = Maze(200, 200, (0, 0), (199, 199))
 
     def generate_maze(self, seed: Optional[int] = None) -> int:
         self.maze.reset_grid()
