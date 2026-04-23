@@ -57,6 +57,7 @@ class Maze:
                 cell.east = True
                 cell.south = True
                 cell.west = True
+                cell.in_path = False
 
     def formatted_maze(self) -> str:
         """Returns the maze structure into the subject's requested format"""
@@ -84,10 +85,11 @@ class Maze:
         result += '\n'
         result += f"{self.exit[0]},{self.exit[1]}"
         result += '\n'
-        result += self.solve()
+        result += self.path
         return result
 
     def solve(self) -> None:
+        """Finds a solution for the maze and stocks it in the path variable"""
         from .solver import maze_solver
         self.path = maze_solver(self)
         x, y = self.entry

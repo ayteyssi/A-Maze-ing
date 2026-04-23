@@ -72,7 +72,7 @@ def output_maze(maze: Maze, color_set: int, show_path: bool) -> None:
                 out += f"{Colors.RED}  {Colors.END}"
             elif cell.in_42:
                 out += f"{color_42}  {Colors.END}"
-            elif cell.in_path:
+            elif cell.in_path and show_path is True:
                 out += f"{path_color}  {Colors.END}"
             else:
                 out += f"{cell_color}  {Colors.END}"
