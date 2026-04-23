@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-from src import MazeManager
 from sys import argv
+try:
+    from pydantic import ValidationError
+except ModuleNotFoundError:
+    print("Please run 'make install' command to install dependencies "
+          "in your environnement")
+    exit()
+from src import MazeManager
 
 
 def display_input_choice() -> None:
@@ -16,16 +22,22 @@ def display_input_choice() -> None:
 
 def main() -> None:
     """Executes the main program"""
-    args = argv
-    if 1 > len(args) > 2:
+    if len(argv) > 2:
         print("Please run a_maze_ing using this format: "
               "python3 a_maze_ing.txt <config_file.txt>\n"
               "Note that if no default_file name is given, "
               "'config.txt' will be used.")
         return
-
+    if len(argv) == 2:
+        config_file = argv[1]
+    else:
+        config_file = "config.txt"
     try:
-        manager = MazeManager("config.txt")
+        manager = MazeManager(config_file)
+    except ValidationError as e:
+        for error in e.errors():
+            print(error["msg"].split(", ", 1)[1])
+        return
     except Exception as e:
         print(e)
         return

@@ -2,7 +2,10 @@ install:
 	uv sync
 
 run:
-	uv run a_maze_ing.py
+	uv run a_maze_ing.py config.txt
+
+build:
+	...
 
 debug:
 	uv run python -m pdb a_maze_ing.py

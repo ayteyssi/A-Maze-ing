@@ -1,47 +1,88 @@
-from typing import Optional, Tuple, Any
-from pydantic import BaseModel, Field, ValidationError, model_validator
+from __future__ import annotations
+from typing import Any
+from pydantic import (BaseModel, field_validator, ValidationInfo,
+                      model_validator)
+
 
 class MazeConfig(BaseModel):
     """
-    Maze configuration data structure validated by Pydantic.
+    Maze configuration data structure validated using Pydantic.
     """
-    width: int = Field(alias="WIDTH", gt=0)
-    height: int = Field(alias="HEIGHT", gt=0)
-    entry: Any = Field(..., alias="ENTRY",)
-    exit: Any = Field(..., alias="EXIT",)
-    output_file: str = Field(..., alias="OUTPUT_FILE", min_length=1)
-    perfect: Any = Field(..., alias="PERFECT")
+    width: int
+    height: int
+    entry: tuple[int, int]
+    exit: tuple[int, int]
+    output_file: str
+    perfect: bool
 
-    @model_validator(mode="after")
-    def validate_all(self) -> 'MazeConfig':
+    @field_validator('width', 'height', mode='before')
+    @classmethod
+    def size_validator(cls, value: Any, info: ValidationInfo) -> int:
+        """Validates width and height format"""
+        field = info.field_name
 
-        self.entry = self._parse_coord(self.entry, "ENTRY")
-        self.exit = self._parse_coord(self.exit, "EXIT")
+        try:
+            result = int(value)
+        except ValueError:
+            raise ValueError(
+                f"{field.upper() if isinstance(field, str) else field} "
+                "must be an integer"
+            )
+        if result < 1:
+            raise ValueError(
+                f"{field.upper() if isinstance(field, str) else field} "
+                "must be a positive integer"
+            )
+        return result
 
-        if not self.output_file:
-            raise ValueError("OUTPUT_FILE must be a non-empty string")
+    @field_validator('entry', 'exit', mode='before')
+    @classmethod
+    def coordinates_validator(cls,
+                              value: Any,
+                              info: ValidationInfo) -> tuple[int, int]:
+        """Validates entry and exit format"""
+        field = info.field_name
 
-        self.perfect = self._parse_bool(self.perfect)
-
-        return self
-
-    @staticmethod
-    def _parse_coord(value: Any, field: str) -> Tuple[int, int]:
         if isinstance(value, tuple) and len(value) == 2:
             if all(isinstance(x, int) for x in value):
                 return value
+
         if isinstance(value, str):
             parts = value.split(",")
             if len(parts) != 2:
-                raise ValueError(f"{field} must be in 'x,y' format")
+                raise ValueError(
+                    f"{field.upper() if isinstance(field, str) else field} "
+                    "must be in 'x,y' format"
+                )
             try:
-                return int(parts[0]), int(parts[1])
+                x = int(parts[0])
+                y = int(parts[1])
+                if x < 0 or y < 0:
+                    raise Exception
             except Exception:
-                raise ValueError(f"{field} coordinates must be integers")
-        raise ValueError(f"{field} must be a tuple of two integers or 'x,y' string")
+                raise ValueError(
+                    f"{field.upper() if isinstance(field, str) else field} "
+                    "coordinates must be positive integers in 'x,y' format"
+                )
+            return x, y
 
-    @staticmethod
-    def _parse_bool(value: Any) -> bool:
+        raise TypeError(f"{field} must be a tuple of two integers or 'x,y' "
+                        "string")
+
+    @field_validator('output_file', mode='after')
+    @classmethod
+    def output_file_validator(cls, value: Any) -> str:
+        """Validates output_file's format"""
+        if not isinstance(value, str):
+            raise TypeError("The ouput_file must be formatted in a string")
+        if not value.endswith('.txt'):
+            raise ValueError("The output file must end with '.txt'")
+        return value
+
+    @field_validator('perfect', mode='before')
+    @classmethod
+    def bool_validator(cls, value: Any) -> bool:
+        """Validates perfect's format"""
         if isinstance(value, bool):
             return value
         if isinstance(value, str):
@@ -49,9 +90,30 @@ class MazeConfig(BaseModel):
                 return True
             if value.lower() in ("false", "0", "no"):
                 return False
-        raise ValueError("PERFECT must be True or False")
+        raise ValueError("PERFECT must be a boolean")
+
+    @model_validator(mode='after')
+    def validate_dimensions(self) -> MazeConfig:
+        """Checks if dimensions are correct for a maze (not 1x1)"""
+        if self.width == 1 and self.height == 1:
+            raise ValueError("A maze cannot be 1x1, please select larger "
+                             "dimensions")
+        return self
+
+    @model_validator(mode='after')
+    def validate_entry_exit(self) -> MazeConfig:
+        """Checks if entry and exit are different and in the maze"""
+        if self.entry == self.exit:
+            raise ValueError("ENTRY and EXIT must not be the same")
+        if self.entry[0] >= self.width or self.entry[1] >= self.height:
+            raise ValueError("ENTRY must not be out of the maze")
+        if self.exit[0] >= self.width or self.exit[1] >= self.height:
+            raise ValueError("EXIT must not be out of the maze")
+        return self
+
 
 def parse_config_file(path: str) -> MazeConfig:
+    """Reads the file at path and returns a MazeConfig parsing it"""
     data = {}
     try:
         with open(path, encoding="utf-8") as f:
@@ -60,21 +122,19 @@ def parse_config_file(path: str) -> MazeConfig:
                 if not line or line.startswith("#"):
                     continue
                 if "=" not in line:
-                    raise ValueError(f"Invalid line in config: {line}")
+                    raise ValueError(f"Invalid line in {path}: {line}")
                 key, value = line.split("=", 1)
-                data[key.strip()] = value.strip()
+                data[key.strip().lower()] = value.strip()
     except FileNotFoundError:
         raise FileNotFoundError(f"Config file not found: {path}")
-    except Exception as e:
+    except PermissionError:
+        raise PermissionError(f"Cannot read file: {path}")
+    except OSError as e:
         raise RuntimeError(f"Error reading config file: {e}")
 
-    required = ["WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT"]
+    required = ["width", "height", "entry", "exit", "output_file", "perfect"]
     for key in required:
         if key not in data:
-            raise ValueError(f"Missing required config key: {key}")
+            raise ValueError(f"Missing required config key: {key.upper()}")
 
-    try:
-        return MazeConfig(**data)
-    except ValidationError as e:
-        raise ValueError(f"Config validation error: {e}")
-
+    return MazeConfig(**data)
