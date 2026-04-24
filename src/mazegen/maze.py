@@ -107,6 +107,8 @@ class Maze:
                 case "W":
                     x -= 1
                     self.maze[y][x].in_path = True
+        self.maze[self.entry[1]][self.entry[0]].in_path = True
+        self.maze[self.exit[1]][self.exit[0]].in_path = True
 
 
 class Cell:

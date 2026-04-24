@@ -9,10 +9,13 @@ class Colors:
     WHITE = "\033[107m"
     BROWN = "\033[48;5;52m"
     ORANGE = "\033[48;5;166m"
+    LIGHT_ORANGE = "\033[48;5;214m"
     YELLOW = "\033[48;5;220m"
     MAROON = "\033[48;5;88m"
     BLUE = "\033[48;5;26m"
+    BLUE_21 = "\033[48;5;21m"
     DARK_BLUE = "\033[48;5;19m"
+    VERY_DARK_BLUE = "\033[48;5;18m"
     DUCK = "\033[48;5;24m"
     GREEN = "\033[42m"
     RED = "\033[41m"
@@ -26,21 +29,21 @@ COLORSETS = [
         "cell": Colors.BLACK,
         "42": Colors.CYAN,
         "path": Colors.BLUE,
-        "2nd_path": ...
+        "2nd_path": Colors.VERY_DARK_BLUE
     },
     {
         "wall": Colors.BROWN,
         "cell": Colors.ORANGE,
         "42": Colors.MAROON,
         "path": Colors.YELLOW,
-        "2nd_path": ...
+        "2nd_path": Colors.LIGHT_ORANGE
     },
     {
         "wall": Colors.BLUE,
         "cell": Colors.CYAN,
         "42": Colors.DARK_BLUE,
-        "path": Colors.DUCK,
-        "2nd_path": ...
+        "path": Colors.VERY_DARK_BLUE,
+        "2nd_path": Colors.BLUE_21
     }
 ]
 
@@ -55,6 +58,7 @@ def output_maze(maze: Maze, color_set: int, show_path: bool) -> None:
     cell_color = COLORSETS[color_set]["cell"]
     color_42 = COLORSETS[color_set]["42"]
     path_color = COLORSETS[color_set]["path"]
+    path_color_2 = COLORSETS[color_set]["2nd_path"]
     out = ""
 
     for y, line in enumerate(maze.maze):
@@ -64,6 +68,8 @@ def output_maze(maze: Maze, color_set: int, show_path: bool) -> None:
                 out += f"{color_42}  {Colors.END}"
             elif cell.north is True:
                 out += f"{wall_color}  {Colors.END}"
+            elif maze.maze[y - 1][x].in_path and cell.in_path and show_path:
+                out += f"{path_color_2}  {Colors.END}"
             else:
                 out += f"{cell_color}  {Colors.END}"
         out += f"{wall_color}  {Colors.END}\n"
@@ -73,6 +79,8 @@ def output_maze(maze: Maze, color_set: int, show_path: bool) -> None:
                 out += f"{color_42}  {Colors.END}"
             elif cell.west is True:
                 out += f"{wall_color}  {Colors.END}"
+            elif maze.maze[y][x - 1].in_path and cell.in_path and show_path:
+                out += f"{path_color_2}  {Colors.END}"
             else:
                 out += f"{cell_color}  {Colors.END}"
 

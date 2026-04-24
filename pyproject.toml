@@ -1,7 +1,6 @@
 [project]
 name = "mazegen"
 version = "1.0.0"
-description = ""
 authors = [
     {name="drafin"},
     {name="ayteyssi"}
@@ -10,3 +9,6 @@ requires-python = ">=3.13"
 dependencies = [
     "pydantic>=2.13.0"
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]

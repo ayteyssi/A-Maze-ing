@@ -6,7 +6,8 @@ except ModuleNotFoundError:
     print("Please run 'make install' command to install dependencies "
           "in your environnement")
     exit()
-from src import MazeManager
+from src.mazegen import MazeManager
+from src.parser import parse_config_file
 
 
 def display_input_choice() -> None:
@@ -33,7 +34,12 @@ def main() -> None:
     else:
         config_file = "config.txt"
     try:
-        manager = MazeManager(config_file)
+        config = parse_config_file(config_file)
+        manager = MazeManager(config.width,
+                              config.height,
+                              config.entry,
+                              config.exit,
+                              config.output_file)
     except ValidationError as e:
         for error in e.errors():
             print(error["msg"].split(", ", 1)[1])
@@ -51,7 +57,7 @@ def main() -> None:
         error = False
         match user_input:
             case 'g':
-                output_seed = manager.generate_maze(seed)
+                output_seed = manager.generate_maze(config.perfect, seed)
                 manager.display_maze(color_set, show_path)
             case 'p':
                 if show_path is True:
