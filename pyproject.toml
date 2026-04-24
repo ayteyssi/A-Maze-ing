@@ -1,9 +1,11 @@
 [project]
-name = "A-Maze-ing"
+name = "mazegen"
 version = "1.0.0"
 description = ""
-authors = ["drafin", "ayteyssi"]
-readme = "README.md"
+authors = [
+    {name="drafin"},
+    {name="ayteyssi"}
+]
 requires-python = ">=3.13"
 dependencies = [
     "pydantic>=2.13.0"

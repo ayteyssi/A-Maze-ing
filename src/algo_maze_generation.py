@@ -102,6 +102,10 @@ def generate_random_maze(maze: Maze, seed: int, perfect: bool) -> None:
                 choices_history.append(base_choices.copy())
 
     def break_random_walls() -> None:
+        """
+        Breaks random walls in the maze, creating betwin 0 and 6 new
+        path to exit on average
+        """
         probability = max([5, int(len(maze.maze[0]) * 1
                                   / (100 / len(maze.maze[0])))])
         for y, line in enumerate(maze.maze):
