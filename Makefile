@@ -20,7 +20,7 @@ debug: check_uv
 	uv run python -m pdb a_maze_ing.py
 
 clean:
-	rm -rf src/mazegen/*cache* src/*cache* *pycache* 
+	rm -rf src/mazegen/*cache* src/*cache* *cache* .*cache*
 
 lint:
 	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs

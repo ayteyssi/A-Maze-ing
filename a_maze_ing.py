@@ -6,7 +6,7 @@ except ModuleNotFoundError:
     print("Please run 'make install' command to install dependencies "
           "in your environnement")
     exit()
-from src.mazegen import MazeManager
+from src import MazeManager
 from src.parser import parse_config_file
 
 
