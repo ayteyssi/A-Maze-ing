@@ -7,7 +7,7 @@ except ModuleNotFoundError:
           "in your environnement")
     exit()
 from src import MazeManager
-from src.parser import parse_config_file
+from src import parse_config_file
 
 
 def display_input_choice() -> None:
