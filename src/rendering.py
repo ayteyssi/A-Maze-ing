@@ -9,9 +9,11 @@ class Colors:
     WHITE = "\033[107m"
     BROWN = "\033[48;5;52m"
     ORANGE = "\033[48;5;166m"
+    YELLOW = "\033[48;5;220m"
     MAROON = "\033[48;5;88m"
     BLUE = "\033[48;5;26m"
     DARK_BLUE = "\033[48;5;19m"
+    DUCK = "\033[48;5;24m"
     GREEN = "\033[42m"
     RED = "\033[41m"
     CYAN = "\033[106m"
@@ -23,24 +25,32 @@ COLORSETS = [
         "wall": Colors.WHITE,
         "cell": Colors.BLACK,
         "42": Colors.CYAN,
-        "path": Colors.BLUE
+        "path": Colors.BLUE,
+        "2nd_path": ...
     },
     {
         "wall": Colors.BROWN,
         "cell": Colors.ORANGE,
         "42": Colors.MAROON,
-        "path": "\033[48;5;220m"
+        "path": Colors.YELLOW,
+        "2nd_path": ...
     },
     {
         "wall": Colors.BLUE,
         "cell": Colors.CYAN,
         "42": Colors.DARK_BLUE,
-        "path": "\033[48;5;51m"
+        "path": Colors.DUCK,
+        "2nd_path": ...
     }
 ]
 
 
 def output_maze(maze: Maze, color_set: int, show_path: bool) -> None:
+    """
+    A function that prints the maze's structure in a convenient way
+    in the terminal
+    """
+    color_set = color_set % 3
     wall_color = COLORSETS[color_set]["wall"]
     cell_color = COLORSETS[color_set]["cell"]
     color_42 = COLORSETS[color_set]["42"]

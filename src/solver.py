@@ -2,6 +2,7 @@ from .maze import Maze
 
 
 def maze_solver(maze: Maze) -> str:
+    """Searches for the best solution in the maze structure using DFS"""
     base_choices = [
                 "N",
                 "E",
